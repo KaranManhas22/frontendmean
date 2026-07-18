@@ -26,6 +26,6 @@ jobs:
             git pull origin main
             sudo npm i
             sudo npm run build
-            # cd dist/
-            # pm2 start --name "Frontend" http-server -- -p 4200 -d false
+            cd dist/front-end/
+            pm2 restart Frontend || pm2 start --name "Frontend" http-server -- -p 4200 -d false
             
