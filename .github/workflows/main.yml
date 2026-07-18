@@ -1,0 +1,31 @@
+name: KIZA
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: jasveer ka code
+        uses: actions/checkout@v4
+
+      - name: ssh connect
+        uses: appleboy/ssh-action@v1.2.0
+
+        with:
+          host: ${{secrets.IP}}
+          username: ${{secrets.USERNAME}}
+          key: ${{secrets.PASSWORD}}
+
+          script: |
+            cd /home/ubuntu/frontendmean/
+            git pull origin main
+            sudo npm i
+            sudo npm run build
+            # cd dist/
+            # pm2 start --name "Frontend" http-server -- -p 4200 -d false
+            
